@@ -23,12 +23,16 @@ public class Called {
     private Long id;
     private String title;
     private String description;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private StatusEnum status;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PriorityEnum priority;
     private LocalDateTime openingDate;
     private LocalDateTime lastUpdated;
     @ManyToOne
     @JoinColumn(name = "client_id")
-    private Client responsibleClient;
+    private Client client;
 
 }

@@ -6,7 +6,5 @@ import dev.desafio.desafioJunior.enums.StatusEnum;
 
 public record CalledRequest(String title,
                             String description,
-                            StatusEnum status,
-                            PriorityEnum priority,
                             Long idClient) {
 }

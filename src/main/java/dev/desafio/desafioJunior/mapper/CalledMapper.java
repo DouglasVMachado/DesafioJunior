@@ -13,9 +13,7 @@ public class CalledMapper {
         return Called.builder()
                 .title(calledRequest.title())
                 .description(calledRequest.description())
-                .status(calledRequest.status())
-                .priority(calledRequest.priority())
-                .responsibleClient(client)
+                .client(client)
                 .build();
     }
 
@@ -28,7 +26,7 @@ public class CalledMapper {
                 .priority(called.getPriority())
                 .openingDate(called.getOpeningDate())
                 .lastUpdated(called.getLastUpdated())
-                .responsibleClient(called.getResponsibleClient())
+                .responsibleClient(called.getClient())
                 .build();
     }
 

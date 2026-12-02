@@ -34,6 +34,7 @@ public class CalledController {
         newCalled.setOpeningDate(LocalDateTime.now());
         newCalled.setStatus(StatusEnum.ABERTO);
         newCalled.setPriority(PriorityEnum.LOW);
+        calledService.save(newCalled);
         return ResponseEntity.status(HttpStatus.CREATED).body(CalledMapper.toCalledResponse(newCalled));
     }
 
@@ -66,11 +67,11 @@ public class CalledController {
         return ResponseEntity.ok().body(calledResponses);
     }
 
-    @GetMapping("/client")
-    public ResponseEntity<List<CalledResponse>> findAllClient(@RequestBody CalledClientRequest request){
+    @GetMapping("/client/{id}")
+    public ResponseEntity<List<CalledResponse>> findAllClient(@PathVariable Long id){
         List<CalledResponse> calledResponses = calledService.findAll()
                 .stream()
-                .filter(called -> called.getResponsibleClient().getId() == request.clientId())
+                .filter(called -> called.getClient().getId() == id)
                 .map(CalledMapper::toCalledResponse)
                 .toList();
         return ResponseEntity.ok().body(calledResponses);
@@ -100,7 +101,7 @@ public class CalledController {
         if (optCalled.isPresent()){
             Called newCalled = optCalled.get();
             calledService.validationUpdate(id);
-            Called called = CalledMapper.toCalled(calledRequest, newCalled.getResponsibleClient());
+            Called called = CalledMapper.toCalled(calledRequest, newCalled.getClient());
             called.setLastUpdated(LocalDateTime.now());
             Called savedCalled = calledService.save(called);
             return ResponseEntity.ok().body(CalledMapper.toCalledResponse(called));

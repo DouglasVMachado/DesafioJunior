@@ -40,4 +40,14 @@ public class ClientService {
         return null;
     }
 
+    public void validationClient(Client client){
+        List<Client> clients = clientRepository.findAll();
+        for (Client client1 : clients){
+            if(client1.getEmail() == client.getEmail()){
+                throw new IllegalArgumentException("Erro: email ja existe tente com outro");
+            }
+        }
+
+    }
+
 }

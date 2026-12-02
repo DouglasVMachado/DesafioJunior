@@ -1,6 +1,7 @@
 package dev.desafio.desafioJunior.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -25,6 +26,7 @@ public class Client {
     private String telephone;
     private LocalDateTime register;
     @OneToMany(mappedBy = "client")
+    @JsonIgnore
     private List<Called> calleds;
 
 }

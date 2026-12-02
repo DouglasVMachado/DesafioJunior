@@ -22,7 +22,7 @@ public class ClientMapper {
                 .name(client.getName())
                 .email(client.getEmail())
                 .telephone(client.getTelephone())
-                .telephone(client.getTelephone())
+                .register(client.getRegister())
                 .build();
     }
 

@@ -1,0 +1,2 @@
+ALTER TABLE calleds
+ALTER COLUMN last_updated DROP NOT NULL
