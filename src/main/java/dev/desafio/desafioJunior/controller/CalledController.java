@@ -20,7 +20,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/calleds")
-public class CalledController {
+public class  CalledController {
 
     private final CalledService calledService;
 
@@ -47,21 +47,21 @@ public class CalledController {
         return ResponseEntity.ok().body(calledResponses);
     }
 
-    @GetMapping("/status")
-    public ResponseEntity<List<CalledResponse>> findAllStatus(@RequestBody CalledStatusRequest request){
+    @GetMapping("/status/{status}")
+    public ResponseEntity<List<CalledResponse>> findAllStatus(@PathVariable String status){
         List<CalledResponse> calledResponses = calledService.findAll()
                 .stream()
-                .filter(called -> called.getStatus() == request.statusEnum())
+                .filter(called -> called.getStatus() == StatusEnum.valueOf(status.toUpperCase()))
                 .map(CalledMapper::toCalledResponse)
                 .toList();
         return ResponseEntity.ok().body(calledResponses);
     }
 
-    @GetMapping("/priority")
-    public ResponseEntity<List<CalledResponse>> findAllPriority(@RequestBody CalledPriorityRequest request){
+    @GetMapping("/priority/{priority}")
+    public ResponseEntity<List<CalledResponse>> findAllPriority(@PathVariable String priority){
         List<CalledResponse> calledResponses = calledService.findAll()
                 .stream()
-                .filter(called -> called.getPriority() == request.priorityEnum())
+                .filter(called -> called.getPriority() == PriorityEnum.valueOf(priority.toUpperCase()))
                 .map(CalledMapper::toCalledResponse)
                 .toList();
         return ResponseEntity.ok().body(calledResponses);
