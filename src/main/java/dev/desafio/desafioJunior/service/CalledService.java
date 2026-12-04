@@ -72,7 +72,7 @@ public class CalledService {
 
     }
 
-    public Void validationUpdate(Long id){
+    public void validationUpdate(Long id){
         Optional<Called> called = calledRespository.findById(id);
         if(called.isEmpty()){
             throw new IllegalArgumentException("Nao existe esse chamado");
@@ -83,7 +83,6 @@ public class CalledService {
         if(called.get().getStatus() == StatusEnum.CANCELADO){
             throw new IllegalArgumentException("Chamado cancelado, tente novamente");
         }
-        return null;
     }
 
 

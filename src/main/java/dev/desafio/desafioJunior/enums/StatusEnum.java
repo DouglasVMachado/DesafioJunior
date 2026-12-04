@@ -3,7 +3,7 @@ package dev.desafio.desafioJunior.enums;
 public enum StatusEnum {
 
     ABERTO("aberto"),
-    EM_ATENDIMENTO("atendimento"),
+    EM_ATENDIMENTO("em_atendimento"),
     RESOLVIDO("resolvido"),
     CANCELADO("canceladp");
 

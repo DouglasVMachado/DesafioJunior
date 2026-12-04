@@ -1,9 +1,6 @@
 package dev.desafio.desafioJunior.controller;
 
-import dev.desafio.desafioJunior.controller.request.CalledClientRequest;
-import dev.desafio.desafioJunior.controller.request.CalledPriorityRequest;
-import dev.desafio.desafioJunior.controller.request.CalledRequest;
-import dev.desafio.desafioJunior.controller.request.CalledStatusRequest;
+import dev.desafio.desafioJunior.controller.request.*;
 import dev.desafio.desafioJunior.controller.response.CalledResponse;
 import dev.desafio.desafioJunior.entity.Called;
 import dev.desafio.desafioJunior.enums.PriorityEnum;
@@ -95,16 +92,17 @@ public class  CalledController {
         return ResponseEntity.notFound().build();
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<CalledResponse> update(@PathVariable Long id, @RequestBody CalledRequest calledRequest){
+    @PutMapping("/update/{id}")
+    public ResponseEntity<CalledResponse> update(@PathVariable Long id, @RequestBody CalledUpdateRequest calledRequest){
         Optional<Called> optCalled = calledService.findById(id);
         if (optCalled.isPresent()){
             Called newCalled = optCalled.get();
             calledService.validationUpdate(id);
-            Called called = CalledMapper.toCalled(calledRequest, newCalled.getClient());
-            called.setLastUpdated(LocalDateTime.now());
-            Called savedCalled = calledService.save(called);
-            return ResponseEntity.ok().body(CalledMapper.toCalledResponse(called));
+            newCalled.setStatus(calledRequest.statusEnum());
+            newCalled.setPriority(calledRequest.priorityEnum());
+            newCalled.setLastUpdated(LocalDateTime.now());
+            Called savedCalled = calledService.save(newCalled);
+            return ResponseEntity.ok().body(CalledMapper.toCalledResponse(savedCalled));
         }
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
